@@ -21,9 +21,9 @@ redirect_from:
 
 
 我的研究领域包括：
-- 向量数据库
-- KV Cache压缩
-- RAG
+- AI Infrastructure
+- KV Cache Compression
+- Machine Learning System
 
   
 
