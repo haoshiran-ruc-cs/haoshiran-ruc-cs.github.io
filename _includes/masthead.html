@@ -6,7 +6,7 @@
         <ul class="visible-links">
           
           {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ link.url }}" lang="{{ link.lang }}" hreflang="{{ link.lang }}"{% if page.lang == link.lang %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+            <li class="masthead__menu-item"><a target="_self" data-language="{{ link.lang }}" href="{{ link.url }}" lang="{{ link.lang }}" hreflang="{{ link.lang }}"{% if page.lang == link.lang %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>

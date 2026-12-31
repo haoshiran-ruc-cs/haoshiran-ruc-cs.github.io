@@ -2,19 +2,12 @@
 permalink: /
 lang: zh-CN
 title: ""
-excerpt: ""
+description: "人工智能基础设施、KV 缓存压缩、机器学习系统"
 author_profile: true
 redirect_from: 
   - /about/
   - /about.html
 ---
-
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 
 <span class='anchor' id='about-me'></span>
 
@@ -22,6 +15,6 @@ redirect_from:
 
 
 我的研究领域包括：
-- AI Infrastructure
-- KV Cache Compression
-- Machine Learning System
+- 人工智能基础设施
+- KV 缓存压缩
+- 机器学习系统

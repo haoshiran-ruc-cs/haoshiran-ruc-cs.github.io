@@ -1,0 +1,42 @@
+<script>
+(() => {
+  const profiles = {
+    {% for p in site.pages %}
+      {% if p.lang == 'zh-CN' or p.lang == 'en' %}
+      {{ p.lang | jsonify }}: {
+        name: {{ p.profile_name | default: site.author.name | jsonify }},
+        school: {{ p.profile_bio | default: site.author.bio | jsonify }},
+        location: {{ p.profile_location | default: site.author.location | jsonify }},
+        interests: {{ p.description | default: site.description | jsonify }},
+        body: {{ p.content | markdownify | jsonify }}
+      },
+      {% endif %}
+    {% endfor %}
+  };
+  document.addEventListener('click', function(event) {
+    const link = event.target.closest('a[data-language]');
+    if (!link) return;
+    event.preventDefault();
+    const lang = link.dataset.language;
+    const p = profiles[lang];
+    if (!p || document.documentElement.lang === lang) return;
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? p.name + ' | ' + p.school : p.name + '的主页';
+    const set = (selector, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.textContent = value;
+    };
+    set('.author__name', p.name);
+    set('.author__bio', p.school);
+    set('[data-location]', p.location);
+    set('[data-contact]', lang === 'en' ? 'Email' : '邮箱');
+    set('.author__urls li:first-child div', p.interests);
+    document.querySelector('img.author__avatar').alt = p.name;
+    document.querySelector('.page__content').innerHTML = p.body;
+    document.querySelectorAll('[data-language]').forEach(el => {
+      if (el === link) el.setAttribute('aria-current', 'page');
+      else el.removeAttribute('aria-current');
+    });
+  }, true);
+})();
+</script>
